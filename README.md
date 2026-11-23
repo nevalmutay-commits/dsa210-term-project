@@ -5,8 +5,7 @@
 On **12 August 2026** I started working at Turkish Airlines (THY). Two days a week I commute to the office in Florya.
 This project uses my **own** data to measure how this change affected my everyday habits: how much I walk, when I move during the day, and (coming next) what and when I listen to music and watch series.
 
-> **Status:** work in progress – steps, work-day and Spotify analysis done; Disney+ analysis coming next.
-
+> **Status:** work in progress – steps, work-day and Spotify analysis
 ---
 
 ## Key findings so far
@@ -38,7 +37,6 @@ This project uses my **own** data to measure how this change affected my everyda
 | **Apple Health** | Step count, walking distance, flights climbed (iPhone, 2017–2026) | Health app → Profile → *Export All Health Data* |
 | **THY turnstile records** | Office entry/exit times for every day I went to work | Exported from the company attendance system |
 | **Spotify** | Full streaming history 2019–2026 (85k plays) with timestamps | spotify.com → Account privacy → *Extended streaming history* |
-| **Disney+** *(coming)* | Viewing history | Personal data request |
 
 **Privacy:** raw exports are **not** included in this repository (see `.gitignore`). Only the processed tables needed to reproduce the analysis are shared. Building and gate names are removed from the work records, IP addresses are removed from the Spotify data, and health data other than activity (steps/distance) is not used.
 
@@ -47,7 +45,6 @@ This project uses my **own** data to measure how this change affected my everyda
 1. **H1:** Daily step count changed after starting the job. → *Supported (p = 0.002)*
 2. **H2:** On office days I walk a different amount than on other weekdays. → *Not yet significant*
 3. **H3:** On office days I listen to more music, mainly during the commute. → *Supported (p < 0.001)*
-4. **H4:** I watch fewer series after starting the job, especially on office days. → *Disney+ data pending*
 
 ## Repository structure
 
