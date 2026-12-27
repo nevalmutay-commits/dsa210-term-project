@@ -6,9 +6,9 @@ from style import plt, style, BLUE, ORANGE, INK, MUTED, BG, JOB_START
 
 START = pd.Timestamp(JOB_START)
 h = pd.read_csv("data/processed/steps_hourly.csv", parse_dates=["date"])
-daily = h.groupby("date").steps.sum().reindex(pd.date_range("2025-08-01", "2026-11-07"), fill_value=0)
-daily = daily[(daily > 300) & ~daily.index.isin(TRAVEL)]   # drop days without the phone and trips abroad
-weekly = daily.rolling(7, min_periods=4).mean()
+from common import daily_steps, STEPS_END
+daily = daily_steps(h, TRAVEL, "2025-08-01", STEPS_END)   # drops phone-not-carried days, trips abroad, recording gap
+weekly = daily.reindex(pd.date_range("2025-08-01", STEPS_END)).rolling(7, min_periods=4).mean()
 
 days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
 year = daily[daily.index >= START - pd.Timedelta(days=365)]
@@ -31,3 +31,8 @@ fig.tight_layout(); fig.savefig("figures/01_steps_before_after.png", dpi=160, fa
 b, a = year[year.index < START], year[year.index >= START]
 print(f"Before: median {b.median():.0f} steps/day (n={len(b)}) | After: median {a.median():.0f} (n={len(a)})")
 print("Mann-Whitney U p =", round(stats.mannwhitneyu(a, b).pvalue, 4))
+
+# Seasonality check: compare with the SAME calendar window one year earlier
+same_last_year = daily[(daily.index >= START - pd.Timedelta(days=365)) & (daily.index <= pd.Timestamp("2025-12-20"))]
+print(f"Same months last year (12 Aug - 20 Dec 2025): median {same_last_year.median():.0f} (n={len(same_last_year)}) "
+      f"vs this year {a.median():.0f}; Mann-Whitney U p = {stats.mannwhitneyu(a, same_last_year).pvalue:.4f}")
