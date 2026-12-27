@@ -1,0 +1,5 @@
+method,effect of job (steps/day)
+Naive comparison,-791.0
+Matching (1-NN on propensity score),-881.0
+Inverse propensity weighting,-870.0
+Outcome model,-764.0

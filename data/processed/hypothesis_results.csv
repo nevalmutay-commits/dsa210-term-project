@@ -1,5 +1,5 @@
-hypothesis,group A,n A,median A,group B,n B,median B,median diff (A-B),95% bootstrap CI,Cohen's d,rank-biserial r,p (Mann-Whitney),"Shapiro p (A, B)",p (Bonferroni),significant at 0.05 after Bonferroni
-H1 steps: since job vs year before,since job,112,4274,year before,350,4790,-515,"[-992, 104]",-0.32,-0.16,0.01,"0.007, 0.000",0.041,True
-H2 steps: office vs school days,office days,34,4234,school days,46,4786,-553,"[-1382, 294]",-0.37,-0.18,0.17,"0.558, 0.183",0.67,False
-H3 music: office vs school days,office days,39,114,school days,53,38,76,"[38, 97]",1.05,0.62,3.4e-07,"0.434, 0.000",1.4e-06,True
-H4 music 19-23h: evening before office vs normal school evening,evening before office,30,61,normal evening,19,0,61,"[53, 73]",2.83,0.9,1.1e-07,"0.185, 0.000",4.3e-07,True
+hypothesis,group A,n A,median A,group B,n B,median B,mean diff (A-B),95% CI of mean diff,p (Mann-Whitney),p (Bonferroni),significant at 0.05 after Bonferroni
+H1 steps: since job vs year before,since job,112,4274,year before,350,4790,-791,"[-1241, -341]",0.01,0.041,True
+H2 steps: office vs school days,office days,34,4234,school days,46,4786,-700,"[-1488, 88]",0.17,0.67,False
+H3 music: office vs school days,office days,39,114,school days,53,38,61,"[37, 85]",3.4e-07,1.4e-06,True
+H4 music 19-23h: evening before office vs normal school evening,evening before office,30,61,normal evening,19,0,57,"[47, 67]",1.1e-07,4.3e-07,True

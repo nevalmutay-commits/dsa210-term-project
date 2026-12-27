@@ -1,9 +1,8 @@
 method,MAE,RMSE
 Weekday average (last 8 weeks),1134.0,1456.0
 Mean of last 8 weeks,1141.0,1409.0
-"Holt-Winters (additive, weekly)",1201.0,1382.0
-"AR(1) = ARIMA(1,0,0)",1225.0,1517.0
-"AR(7) = ARIMA(7,0,0)",1226.0,1519.0
-"Seasonal AR, lags 1 and 7 (SARIMA-like)",1227.0,1519.0
+"ARIMA(1,0,1)",1228.0,1521.0
+"SARIMA(1,0,1)(1,0,1,7)",1255.0,1566.0
 Day-type average (uses known office days),1281.0,1535.0
 "Seasonal naive (same weekday, last week)",2091.0,2479.0
+Naive (last value),3214.0,3507.0
