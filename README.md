@@ -1,4 +1,4 @@
-# How did starting a job change my daily life? 🚶‍♀️✈️🎧
+# How did starting a job change my daily life?
 
 **DSA 210 – Term Project · Neval Mutay**
 
@@ -13,14 +13,14 @@ This project uses **my own data**: phone step counts, Spotify history and the of
 
 | Question | Answer | Evidence |
 |---|---|---|
-| Do I walk less since the job? | **Probably a little, but mostly it's the season.** | Raw drop 4,790 → 4,274 steps/day (*p* = 0.01), but vs. the *same months last year* the difference is **not significant** (*p* = 0.28). In a regression that controls for daylight, the job effect is −884 steps/day with a 95% CI that includes 0. |
-| Do office days look different? | **Yes, completely: different rhythm, more music.** | Hourly profiles; music on office days 114 vs 38 min (*p* < 0.001, Cohen's d = 1.05) |
-| Is commuting the reason I listen to music? | **Yes.** | 51% of office days have music between 06–09, vs 2% of school days and 0% of weekends (χ² *p* < 10⁻⁹, Cramér's V = 0.62) |
+| Do I walk less since the job? | **Probably a bit, but the evidence is weak.** | Raw drop 4,790 → 4,274 steps/day (*p* = 0.01). Adjusting for daylight and weekends (matching, weighting, outcome model) still gives about −800 steps/day. But vs. the *same months last year* the drop is smaller (−498) and **not significant** (*p* = 0.28), and in the regression the 95% CI includes 0. |
+| Do office days look different? | **Yes, completely: different rhythm, more music.** | Hourly profiles; music on office days 114 vs 38 min (*p* < 0.001) |
+| Is commuting the reason I listen to music? | **Yes.** | 51% of office days have music between 06–09, vs 2% of school days and 0% of weekends (χ² *p* < 10⁻⁹) |
 | Is an office day just one day? | **No, it's a 36-hour cycle.** | The evening before, I drive to my cousin's in Kağıthane (music 19–23h: 61 vs 0 min, *p* < 10⁻⁷); ~37 min drive to Florya; ~66 min drive back to campus |
 | Can an algorithm find my office days? | **Yes, easily. Predicting *tomorrow* is harder, but possible.** | k-means (k=2) puts 32/35 office days in a 97%-pure cluster (ARI = 0.86); classifiers: F1 ≈ 0.96–0.99 for "today", best F1 = 0.75 for "tomorrow" |
 | Can I forecast my steps? | **Only roughly.** | Best December forecast (weekday average) has MAE ≈ 1,130 steps/day; the weekly rhythm is weak (ACF at lag 7 = 0.12) |
 
- **The most interesting lesson:** with data up to November, "I walk less since the job" looked clearly significant. With six more weeks of data and a same-season comparison, most of that effect disappeared. **More data changed my conclusion**, and I report that instead of the first result.
+**The most interesting lesson:** with data up to November, "I walk less since the job" looked clearly significant. With six more weeks of data and a same-season comparison, the effect became smaller and no longer significant. **More data changed my conclusion**, and I report that instead of the first result.
 
 ---
 
@@ -30,8 +30,8 @@ This project uses **my own data**: phone step counts, Spotify history and the of
 
 ![Steps by day type](figures/06_steps_by_day_type.png)
 
-- Since the job: median **4,274** steps/day vs **4,790** in the year before (Mann-Whitney U *p* = 0.010, still < 0.05 after Bonferroni). But the effect is **small** (Cohen's d = −0.32) and the **bootstrap 95% CI** of the median difference is [−992, +104] steps, which includes 0. These two results do not contradict each other: the Mann-Whitney test compares the *whole distributions* (all ranks), while the bootstrap CI is about the *median alone*, which is noisier. Together they say: the shift is real but small and uncertain in size.
-- **Seasonality check:** compared with the *same calendar window last year* (12 Aug – 20 Dec 2025, median 4,555) the difference is **not significant** (*p* = 0.28).
+- Since the job: median **4,274** steps/day vs **4,790** in the year before (Mann-Whitney U *p* = 0.010, still < 0.05 after Bonferroni). The mean difference is −791 steps/day (95% CI [−1,241, −341]), so on its own this comparison says I walk less. But it ignores the season, see the next point.
+- **Seasonality check:** compared with the *same calendar window last year* (12 Aug – 20 Dec 2025, median 4,555) the difference is smaller (−498 steps/day in means) and **not significant** (*p* = 0.28).
 - **Kruskal-Wallis** across day types is significant (*p* = 0.015), but the real difference is that **weekends are the laziest** (median 3,560). Office days (4,234) and school days (4,786) do not differ significantly (*p* = 0.17).
 
 ## 2. Regression: what really drives my step count?
@@ -49,7 +49,7 @@ Linear regression of daily steps (n = 462 days) on: job period, office day, week
 | **Daylight (per hour)** | **+177** | **[+36, +318]** | **0.014** |
 
 - **Daylight is the only significant predictor**: each extra hour of daylight means ~180 more steps.
-- R² is only ~0.05 and cross-validated RMSE improves just 1% over predicting the mean. **Most of the day-to-day variation in my steps is noise** that none of these factors explain. That is an honest and useful result.
+- R² is only ~0.05 and cross-validated RMSE improves just 1% over predicting the mean. **Most of the day-to-day variation in my steps is noise** that none of these factors explain.
 
 ## 3. Office days have a completely different rhythm
 
@@ -61,15 +61,15 @@ Steps peak at 07:00 (parking and getting into the office), 12:00 (lunch) and 16:
 
 ![Music and commute](figures/03_music_commute.png)
 
-- Office days **114 min** of music vs **38 min** on school days (*p* < 0.001, d = 1.05, bootstrap 95% CI of the difference [+38, +97] min); before the job only ~7 min on weekdays.
+- Office days **114 min** of music vs **38 min** on school days (*p* < 0.001; mean difference +61 min, 95% CI [+37, +85]); before the job only ~7 min on weekdays.
 - About **half (48%)** of office-day listening happens during driving hours.
-- **Chi-square test of independence:** music between 06:00–09:00 happens on 51% of office days, 2% of school days and 0% of weekends (χ² = 43.5, dof = 2, *p* < 10⁻⁹, Cramér's V = 0.62; all expected counts ≥ 5).
+- **Chi-square test of independence:** music between 06:00–09:00 happens on 51% of office days, 2% of school days and 0% of weekends (χ² = 43.5, dof = 2, *p* < 10⁻⁹; all expected counts ≥ 5).
 
 ## 5. An office day is a 36-hour cycle
 
 ![Office day cycle](figures/04_office_day_cycle.png)
 
-The evening before an office day I drive from campus to my cousin's in Kağıthane; in the morning I drive ~37 min to Florya (median of 23 mornings); after work I go to a mall, then drive ~66 min back to campus (20 evenings). Music between 19–23h: **61 min** the evening before an office day vs **0 min** on a normal school evening (*p* < 10⁻⁷, d = 2.8).
+The evening before an office day I drive from campus to my cousin's in Kağıthane; in the morning I drive ~37 min to Florya (median of 23 mornings); after work I go to a mall, then drive ~66 min back to campus (20 evenings). Music between 19–23h: **61 min** the evening before an office day vs **0 min** on a normal school evening (*p* < 10⁻⁷).
 
 ## 6. Machine learning
 
@@ -95,10 +95,10 @@ Each day is described by 12 features: steps and music minutes in six 4-hour bloc
 
 | Task | Best model | Result |
 |---|---|---|
-| A: *Is today an office day?* | logistic regression / random forest | F1 = 0.99, too easy: the early-morning activity gives it away |
-| B: *Will tomorrow be an office day?* (from today's data only) | k-NN (k=5) | F1 = 0.75, accuracy 0.85 vs 0.70 for always guessing "no" |
+| A: *Is today an office day?* | logistic regression / random forest | F1 = 0.99, Cohen's κ = 0.98. Too easy: the early-morning activity gives it away |
+| B: *Will tomorrow be an office day?* (from today's data only) | k-NN (k=5) | F1 = 0.75, accuracy 0.85 vs 0.70 for always guessing "no", Cohen's κ = 0.65 (substantial agreement beyond chance) |
 
-Task B is the honest test: the evening drive to my cousin's (music after 20:00) is the strongest hint, but on some evenings I drive without Spotify, so even the best model misses about a quarter of them. With more data (December), Task B improved from F1 = 0.50 to 0.75.
+Task B is the honest test: the evening drive to my cousin's (music after 20:00) is the strongest hint, but on some evenings I drive without Spotify, so even the best model misses about a quarter of them. Cohen's κ is useful here because accuracy alone looks good even for a model that always says "no" (0.70), while its κ is 0. With more data (December), Task B improved from F1 = 0.50 to 0.75.
 
 ## 7. Time series: can I forecast my December?
 
@@ -110,16 +110,32 @@ Task B is the honest test: the evening drive to my cousin's (music after 20:00) 
 | Method | MAE | RMSE |
 |---|---|---|
 | Weekday average of last 8 weeks | **1,134** | 1,456 |
-| Mean of last 8 weeks | 1,141 | 1,409 |
-| Holt-Winters (additive, weekly season) | 1,201 | **1,382** |
-| AR(1) = ARIMA(1,0,0) | 1,225 | 1,517 |
-| AR(7) = ARIMA(7,0,0) | 1,226 | 1,519 |
-| Seasonal AR with lags 1 and 7 (SARIMA-like) | 1,227 | 1,519 |
+| Mean of last 8 weeks | 1,141 | **1,409** |
+| ARIMA(1,0,1) | 1,228 | 1,521 |
+| SARIMA(1,0,1)(1,0,1,7) | 1,255 | 1,566 |
 | Day-type average (uses my known office schedule) | 1,281 | 1,535 |
 | Seasonal naive (same weekday last week) | 2,091 | 2,479 |
+| Naive (last value) | 3,214 | 3,507 |
 
-- **ADF test:** statistic = −5.96 (5% critical value −2.87), so the series is stationary and needs no differencing (*d* = 0). That is why the ARIMA models above are pure AR models, fitted by least squares.
-- **Result:** simple averages are as good as anything. The AR coefficients are small (lag 1: 0.22, lag 7: 0.11), so yesterday tells little about today, and knowing my work schedule does *not* help either.
+- **ADF test:** statistic = −8.75, *p* < 0.001, so the series is stationary and I used *d* = 0 in ARIMA.
+- **Result:** the simple averages are as good as the models. SARIMA's forecast quickly becomes a flat line at the average, which fits the weak weekly pattern in the ACF. My step count is just not very predictable from its own past. Knowing my work schedule does *not* help either.
+
+## 8. Causal inference: did the job *cause* the drop?
+
+![Causal inference](figures/11_causal_matching.png)
+
+"Since the job" days are mostly autumn days with less daylight, and daylight affects how much I walk (section 2). So daylight is a **confounder**: the naive before/after comparison mixes up the job with the season. Following the causal inference lecture, I estimated a **propensity score** (logistic regression of "since the job" on daylight hours and weekend) and used it in three ways:
+
+| Method | Effect of the job (steps/day) |
+|---|---|
+| Naive comparison (difference in means) | −791 |
+| **Matching** (each day paired with the day from the other period with the closest propensity score, 1-NN) | −881 |
+| Inverse propensity weighting (IPW) | −870 |
+| Outcome model (one regression per group) | −764 |
+
+- **Balance check:** before weighting, daylight is clearly unbalanced between the two periods (|SMD| = 0.44); after weighting it is close to balanced (0.12, the usual target is below 0.1). Weekends were already balanced.
+- **Result:** all three adjusted methods agree on roughly **−800 steps/day**, so **daylight does *not* explain the drop**. The job effect survives the adjustment.
+- **But** the same-months-last-year comparison (section 1) gives a smaller, non-significant drop. Something else about autumn, that daylight does not capture, also lowers my steps: most likely the **start of the semester**, which I could not measure. This is an **unmeasured confounder**, so I cannot claim that the job alone caused the whole drop.
 
 ---
 
@@ -146,17 +162,18 @@ Task B is the honest test: the evening drive to my cousin's (music after 20:00) 
 | Topic | Where |
 |---|---|
 | EDA & visualization | sections 1, 3, 4, 5 |
-| Hypothesis testing (Mann-Whitney, Kruskal-Wallis, normality, effect sizes, bootstrap CIs, Bonferroni) | sections 1, 4, 5 · `analysis/06_*` |
+| Hypothesis testing (Mann-Whitney, Kruskal-Wallis, effect sizes with 95% CIs, Bonferroni) | sections 1, 4, 5 · `analysis/06_*` |
 | Chi-square test of independence | section 4 · `analysis/09_*` |
 | Regression (OLS, CIs, cross-validated R²/RMSE/MAE, residuals) | section 2 · `analysis/07_*` |
-| Classification (logistic, k-NN, decision tree, random forest, precision/recall/F1, confusion matrix) | section 6 · `analysis/09_*` |
+| Classification (logistic, k-NN, decision tree, random forest, precision/recall/F1, confusion matrix, Cohen's κ) | section 6 · `analysis/09_*` |
 | Clustering (k-means, hierarchical, DBSCAN, elbow, silhouette) | section 6 · `analysis/05_*`, `analysis/10_*` |
 | Dimensionality reduction (PCA, t-SNE) | section 6 · `analysis/10_*` |
-| Time series (ACF, moving average, Holt-Winters, ADF test, AR / ARIMA(p,0,0), train/test forecast) | section 7 · `analysis/08_*` |
+| Time series (ACF, moving average, naive / seasonal naive, ADF test, ARIMA, SARIMA, train/test forecast) | section 7 · `analysis/08_*` |
+| Causal inference (confounders, propensity score, matching, IPW, outcome model, balance/SMD) | section 8 · `analysis/11_*` |
 
 ## Limitations
 - **Small samples:** 39 office days in total (34 with step data, 35 with both steps and music); about 4 months since the job.
-- **Confounders:** the job started together with the semester, autumn and driving more. The regression controls for some of these, but not everything (e.g. weather, mood, sleep).
+- **Confounders:** the job started together with the semester, autumn and driving more. The regression and the causal analysis (section 8) control for daylight and weekends, but not for the semester, weather, mood or sleep.
 - **Spotify is not my only audio source:** about half of the office mornings have no Spotify activity (radio or silence), so music-based commute times use only the days with data.
 - **Steps depend on carrying the phone** and on the phone recording correctly (see the 2-week gap).
 
@@ -172,7 +189,7 @@ Task B is the honest test: the evening drive to my cousin's (music after 20:00) 
 │   ├── raw/            # original exports (NOT committed)
 │   └── processed/      # cleaned tables + result tables (*_results.csv, regression_*.csv, ...)
 ├── src/                # scripts that turn raw exports into processed tables
-├── analysis/           # 01-10 analysis + figure scripts (common.py / style.py are shared helpers)
+├── analysis/           # 01-11 analysis + figure scripts (common.py / style.py are shared helpers)
 └── figures/            # generated charts
 ```
 
@@ -181,5 +198,5 @@ Task B is the honest test: the evening drive to my cousin's (music after 20:00) 
 ```bash
 pip install -r requirements.txt
 # run from the repository root
-for f in analysis/0*.py analysis/10_*.py; do python "$f"; done
+for f in analysis/0*.py analysis/1*.py; do python "$f"; done
 ```
