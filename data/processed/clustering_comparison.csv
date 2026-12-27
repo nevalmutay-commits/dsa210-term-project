@@ -1,0 +1,4 @@
+method,clusters,noise points,ARI vs office/other,office days in best cluster,purity of that cluster
+K-means (k=2),2,0,0.86,32/35,97%
+"Hierarchical, Ward (k=2)",2,0,0.37,19/35,20%
+"DBSCAN (eps=3.2, min_samples=4)",1,9,0.0,32/35,31%

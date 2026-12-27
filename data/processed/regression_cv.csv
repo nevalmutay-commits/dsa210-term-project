@@ -1,0 +1,5 @@
+model,CV R²,CV RMSE,CV MAE
+Baseline (overall mean),0.0,2504.255,1875.256
+Day type only,0.005,2497.752,1864.65
+Day type + job + exam,0.013,2487.52,1854.374
+"Full model (+ season, trend)",0.024,2474.193,1833.632
