@@ -20,7 +20,7 @@ This project uses **my own data**: phone step counts, Spotify history and the of
 | Can an algorithm find my office days? | **Yes, easily. Predicting *tomorrow* is harder, but possible.** | k-means (k=2) puts 32/35 office days in a 97%-pure cluster (ARI = 0.86); classifiers: F1 ≈ 0.96–0.99 for "today", best F1 = 0.75 for "tomorrow" |
 | Can I forecast my steps? | **Only roughly.** | Best December forecast (weekday average) has MAE ≈ 1,130 steps/day; the weekly rhythm is weak (ACF at lag 7 = 0.12) |
 
-💡 **The most interesting lesson:** with data up to November, "I walk less since the job" looked clearly significant. With six more weeks of data and a same-season comparison, most of that effect disappeared. **More data changed my conclusion**, and I report that instead of the first result.
+ **The most interesting lesson:** with data up to November, "I walk less since the job" looked clearly significant. With six more weeks of data and a same-season comparison, most of that effect disappeared. **More data changed my conclusion**, and I report that instead of the first result.
 
 ---
 
