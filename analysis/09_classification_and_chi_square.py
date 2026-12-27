@@ -10,7 +10,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
-from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, cohen_kappa_score
 from common import load, hourly_grid, day_type, JOB_START, END
 from style import plt, style, BLUE, ORANGE, INK, MUTED, BG
 
@@ -33,10 +33,11 @@ for task, y in [("A: office day today", yA), ("B: office day tomorrow", yB)]:
     for name, m in models.items():
         p = cross_val_predict(make_pipeline(StandardScaler(), m), X, y, cv=cv)
         rows.append({"task": task, "model": name, "accuracy": accuracy_score(y, p), "precision": precision_score(y, p, zero_division=0),
-                     "recall": recall_score(y, p), "F1": f1_score(y, p)})
+                     "recall": recall_score(y, p), "F1": f1_score(y, p),
+                     "Cohen's kappa": cohen_kappa_score(y, p)})
         cms[(task, name)] = confusion_matrix(y, p)
     rows.append({"task": task, "model": "Majority-class baseline", "accuracy": max(y.mean(), 1 - y.mean()),
-                 "precision": 0, "recall": 0, "F1": 0})
+                 "precision": 0, "recall": 0, "F1": 0, "Cohen's kappa": 0})
 res = pd.DataFrame(rows).round(2); print(res.to_string(index=False))
 res.to_csv("data/processed/classification_results.csv", index=False)
 bestB = res[res.task.str.startswith("B") & (res.model != "Majority-class baseline")].sort_values("F1").iloc[-1].model
@@ -48,8 +49,7 @@ print("Task B random-forest importances (top 4):\n", imp.tail(4).round(3).to_str
 t = day_type(pd.DatetimeIndex(days), work.date)
 morning = (mu.loc[:, 6:8].sum(axis=1) > 1).map({True: "music 06-09", False: "no music 06-09"})
 tab = pd.crosstab(t.values, morning.values); chi2, p, dof, exp = stats.chi2_contingency(tab)
-v = np.sqrt(chi2 / (tab.values.sum() * (min(tab.shape) - 1)))
-print(tab, f"\nChi-square = {chi2:.1f}, dof = {dof}, p = {p:.2g}, Cramér's V = {v:.2f}; min expected count = {exp.min():.1f}")
+print(tab, f"\nChi-square = {chi2:.1f}, dof = {dof}, p = {p:.2g}; min expected count = {exp.min():.1f}")
 tab.to_csv("data/processed/chi_square_table.csv")
 
 # ---- figure ------------------------------------------------------------------------------
@@ -71,5 +71,5 @@ pct = tab.div(tab.sum(axis=1), axis=0)["music 06-09"].reindex(["Office day", "Sc
 a3.bar(range(3), pct * 100, color=[ORANGE, BLUE, MUTED], width=0.6)
 for k, v_ in enumerate(pct): a3.text(k, v_*100 + 2, f"{v_:.0%}", ha="center", color=INK, fontsize=10)
 a3.set_xticks(range(3), pct.index); a3.set_ylim(0, 110); a3.set_ylabel("% of days", color=MUTED)
-a3.set_title(f"Music between 06:00-09:00\nchi-square p = {p:.1g}, Cramér's V = {v:.2f}", loc="left", color=INK, fontsize=11)
+a3.set_title(f"Music between 06:00-09:00\nchi-square test, p = {p:.1g}", loc="left", color=INK, fontsize=11)
 fig.tight_layout(); fig.savefig("figures/09_classification_chi_square.png", dpi=160, facecolor=BG)

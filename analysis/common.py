@@ -1,7 +1,8 @@
 """Shared loading + day labelling used by the later analyses."""
+import numpy as np
 import pandas as pd
 
-JOB_START, END = "2026-08-12", "2026-12-22"   # music: Extended history to 8 Nov + Account data to 23 Dec
+JOB_START, END = "2026-08-12", "2026-12-22"   # music: Spotify extended history
 
 def load():
     steps = pd.read_csv("data/processed/steps_hourly.csv", parse_dates=["date"])
@@ -52,3 +53,9 @@ def exam_window(days, path="data/processed/exams.csv", before=2):
     ex = pd.to_datetime(pd.read_csv(path).date)
     win = {e - pd.Timedelta(days=k) for e in ex for k in range(before + 1)}
     return pd.Series([d in win for d in days], index=days)
+
+
+def daylight_hours(d, lat=41.0):
+    """Hours of daylight in Istanbul (latitude 41) for each date, from the standard sunrise equation."""
+    decl = np.radians(23.44) * np.sin(2*np.pi*(284 + d.dayofyear)/365)
+    return 24/np.pi * np.arccos(-np.tan(np.radians(lat)) * np.tan(decl))

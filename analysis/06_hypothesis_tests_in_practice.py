@@ -1,6 +1,6 @@
-"""Hypothesis testing 'in practice': effect sizes, bootstrap confidence intervals,
-Bonferroni correction for multiple tests, normality checks and a Kruskal-Wallis test
-across the three day types. Uses step data up to 20 Dec 2026 and music up to 7 Nov 2026."""
+"""Hypothesis testing in practice: Mann-Whitney U tests, effect sizes as a difference with a
+95% confidence interval, Bonferroni correction for multiple tests, and a Kruskal-Wallis
+test across the three day types."""
 import numpy as np, pandas as pd
 from scipy import stats
 from common import load, daily_steps, day_type, hourly_grid, label_days, JOB_START, END, STEPS_END
@@ -9,29 +9,17 @@ from style import plt, style, BLUE, ORANGE, INK, MUTED, BG
 rng = np.random.default_rng(0)
 steps, s, work, travel = load()
 
-def cohens_d(a, b):
-    sp = np.sqrt(((len(a)-1)*a.var(ddof=1) + (len(b)-1)*b.var(ddof=1)) / (len(a)+len(b)-2))
-    return (a.mean() - b.mean()) / sp
-
-def rank_biserial(a, b):
-    u = stats.mannwhitneyu(a, b).statistic
-    return 2*u/(len(a)*len(b)) - 1
-
-def boot_ci(a, b, n=5000):
-    da = rng.choice(a.values, (n, len(a))); db = rng.choice(b.values, (n, len(b)))
-    diff = np.median(da, 1) - np.median(db, 1)
-    return np.percentile(diff, [2.5, 97.5])
-
 rows = []
 def test(name, a, b, la, lb):
+    """Mann-Whitney U (the data is skewed with outliers, see the box plot), plus the
+    difference in means with a 95% confidence interval (Welch t) as the effect size."""
     p = stats.mannwhitneyu(a, b).pvalue
-    lo, hi = boot_ci(a, b)
+    ci = stats.ttest_ind(a, b, equal_var=False).confidence_interval(0.95)
     rows.append({"hypothesis": name, "group A": la, "n A": len(a), "median A": round(a.median()),
                  "group B": lb, "n B": len(b), "median B": round(b.median()),
-                 "median diff (A-B)": round(a.median()-b.median()), "95% bootstrap CI": f"[{lo:.0f}, {hi:.0f}]",
-                 "Cohen's d": round(cohens_d(a, b), 2), "rank-biserial r": round(rank_biserial(a, b), 2),
-                 "p (Mann-Whitney)": p,
-                 "Shapiro p (A, B)": f"{stats.shapiro(a).pvalue:.3f}, {stats.shapiro(b).pvalue:.3f}"})
+                 "mean diff (A-B)": round(a.mean() - b.mean()),
+                 "95% CI of mean diff": f"[{ci.low:.0f}, {ci.high:.0f}]",
+                 "p (Mann-Whitney)": p})
 
 # daily steps, year before vs since job (now up to 20 Dec)
 d = daily_steps(steps, travel, pd.Timestamp(JOB_START) - pd.Timedelta(days=365), STEPS_END)
@@ -42,7 +30,7 @@ test("H1 steps: since job vs year before", after, before, "since job", "year bef
 t = day_type(after.index, work.date)
 test("H2 steps: office vs school days", after[t == "Office day"], after[t == "School day"], "office days", "school days")
 
-# music (Spotify ends 7 Nov until the refreshed export arrives)
+# music minutes per day
 mdays = pd.date_range(pd.Timestamp(JOB_START) - pd.Timedelta(days=365), END)
 mdays = [x for x in mdays if x not in travel]
 mu = s.groupby("date").minutes.sum().reindex(mdays, fill_value=0)

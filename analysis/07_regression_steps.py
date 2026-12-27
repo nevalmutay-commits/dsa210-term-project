@@ -6,16 +6,12 @@ from scipy import stats
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import KFold, cross_val_predict
 from sklearn.metrics import r2_score, mean_squared_error, mean_absolute_error
-from common import load, daily_steps, day_type, exam_window, JOB_START, STEPS_END
+from common import load, daily_steps, day_type, exam_window, daylight_hours, JOB_START, STEPS_END
 from style import plt, style, BLUE, ORANGE, INK, MUTED, BG
 
 steps, s, work, travel = load()
 y = daily_steps(steps, travel, pd.Timestamp(JOB_START) - pd.Timedelta(days=365), STEPS_END)
 days = y.index
-
-def daylight_hours(d, lat=41.0):   # Istanbul; standard sunrise equation
-    decl = np.radians(23.44) * np.sin(2*np.pi*(284 + d.dayofyear)/365)
-    return 24/np.pi * np.arccos(-np.tan(np.radians(lat)) * np.tan(decl))
 
 t = day_type(days, work.date)
 X = pd.DataFrame({
