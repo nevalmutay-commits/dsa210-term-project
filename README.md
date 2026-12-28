@@ -24,6 +24,30 @@ This project uses **my own data**: phone step counts, Spotify history and the of
 
 ---
 
+## Hypotheses and decisions
+
+All tests are two-sided with significance level α = 0.05. Hypotheses 1–4 are the main questions, so their p-values are Bonferroni-corrected (× 4).
+
+| # | H₀ (null hypothesis) | Hₐ (alternative) | Test | p | p (Bonferroni) | Decision |
+|---|---|---|---|---|---|---|
+| 1 | Daily steps since the job have the same distribution as in the year before | They differ | Mann-Whitney U | 0.010 | 0.041 | Reject H₀ |
+| 2 | Office days and school days have the same distribution of steps | They differ | Mann-Whitney U | 0.17 | 0.67 | Fail to reject H₀ |
+| 3 | Office days and school days have the same distribution of music minutes | They differ | Mann-Whitney U | 3.4 × 10⁻⁷ | 1.4 × 10⁻⁶ | Reject H₀ |
+| 4 | Music between 19–23h is the same on the evening before an office day and on a normal school evening | They differ | Mann-Whitney U | 1.1 × 10⁻⁷ | 4.3 × 10⁻⁷ | Reject H₀ |
+
+Supporting tests:
+
+| H₀ (null hypothesis) | Test | p | Decision |
+|---|---|---|---|
+| Since the job, steps are the same as in the *same months last year* | Mann-Whitney U | 0.28 | Fail to reject H₀ |
+| Office days, school days and weekends have the same distribution of steps | Kruskal-Wallis | 0.015 | Reject H₀ |
+| Listening to music between 06–09 is independent of the day type | Chi-square test of independence | 3.6 × 10⁻¹⁰ | Reject H₀ |
+| The daily step series has a unit root (is not stationary) | ADF test | < 0.001 | Reject H₀ |
+
+Rejecting H₀ for Hypothesis 1 does not by itself show that the job *caused* the drop: the same-months comparison fails to reject H₀, and section 8 looks at the causal question.
+
+---
+
 ## 1. Steps: before vs after the job
 
 ![Steps before vs after](figures/01_steps_before_after.png)
