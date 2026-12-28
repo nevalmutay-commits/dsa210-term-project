@@ -24,25 +24,25 @@ def test(name, a, b, la, lb):
 # daily steps, year before vs since job (now up to 20 Dec)
 d = daily_steps(steps, travel, pd.Timestamp(JOB_START) - pd.Timedelta(days=365), STEPS_END)
 after = d[d.index >= JOB_START]; before = d[d.index < JOB_START]
-test("H1 steps: since job vs year before", after, before, "since job", "year before")
+test("Hypothesis 1: steps: since job vs year before", after, before, "since job", "year before")
 
 # office vs school days (weekdays since job)
 t = day_type(after.index, work.date)
-test("H2 steps: office vs school days", after[t == "Office day"], after[t == "School day"], "office days", "school days")
+test("Hypothesis 2: steps: office vs school days", after[t == "Office day"], after[t == "School day"], "office days", "school days")
 
 # music minutes per day
 mdays = pd.date_range(pd.Timestamp(JOB_START) - pd.Timedelta(days=365), END)
 mdays = [x for x in mdays if x not in travel]
 mu = s.groupby("date").minutes.sum().reindex(mdays, fill_value=0)
 ma = mu[mu.index >= JOB_START]; mt = day_type(ma.index, work.date)
-test("H3 music: office vs school days", ma[mt == "Office day"], ma[mt == "School day"], "office days", "school days")
+test("Hypothesis 3: music: office vs school days", ma[mt == "Office day"], ma[mt == "School day"], "office days", "school days")
 st, mgrid = hourly_grid(steps, s, list(ma.index))
 lab = label_days(list(ma.index), work.date)
 office_set = set(work.date)
 eve = mgrid.loc[:, 19:22].sum(axis=1)
 pre = eve[lab == "Evening before office"]
 base = eve[(lab == "School weekday") & ~eve.index.map(lambda x: (x - pd.Timedelta(days=1)) in office_set)]
-test("H4 music 19-23h: evening before office vs normal school evening", pre, base, "evening before office", "normal evening")
+test("Hypothesis 4: music 19-23h: evening before office vs normal school evening", pre, base, "evening before office", "normal evening")
 
 res = pd.DataFrame(rows)
 m = len(res)
